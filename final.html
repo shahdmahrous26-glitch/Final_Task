@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>صفحة بحثية: أثر التقنية في التعليم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #eef3f7;
+      --surface: #ffffff;
+      --ink: #1d2a38;
+      --muted: #55657a;
+      --brand: #1f4e79;
+      --brand-dark: #153754;
+      --accent: #e0a526;
+      --line: #d5dfe9;
+    }
+
+    body.alt {
+      --bg: #1b2430;
+      --surface: #263243;
+      --ink: #eef3f7;
+      --muted: #b4c1d1;
+      --brand: #8fc1ea;
+      --line: #3a4a5f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 1.05rem;
+      line-height: 1.9;
+      transition: background .3s, color .3s;
+    }
+
+    /* الرأس */
+    .hero {
+      background: linear-gradient(135deg, var(--brand-dark), var(--brand));
+      color: #fff;
+      text-align: center;
+      padding: 3rem 1.25rem 2.5rem;
+      border-bottom: 5px solid var(--accent);
+    }
+    .hero h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 800; line-height: 1.4; }
+    .subtitle { margin-top: .4rem; opacity: .85; }
+
+    .actions {
+      display: flex; flex-wrap: wrap; gap: .75rem;
+      justify-content: center; margin-top: 1.6rem;
+    }
+
+    .btn {
+      font-family: inherit; font-size: 1rem; font-weight: 600;
+      padding: .6rem 1.3rem; border-radius: 8px; cursor: pointer;
+      background: transparent; color: #fff;
+      border: 2px solid rgba(255,255,255,.7);
+      transition: background .2s, transform .15s;
+    }
+    .btn:hover { background: rgba(255,255,255,.15); transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: #1d2a38; border-color: var(--accent); }
+    .btn-primary:hover { background: #f0b83a; }
+    .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+    .welcome {
+      min-height: 2rem; margin-top: 1.2rem;
+      font-size: 1.2rem; font-weight: 600; color: #ffe9b0;
+    }
+
+    /* المحتوى */
+    .container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-right: 5px solid var(--brand);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 8px rgba(20, 40, 60, .06);
+    }
+    .card h2 { color: var(--brand); font-size: 1.5rem; margin-bottom: .6rem; }
+    .card p { color: var(--ink); text-align: justify; }
+    .card ul { padding-right: 1.4rem; }
+    .card li { margin-bottom: .3rem; }
+
+    /* الجدول */
+    .table-wrap { overflow-x: auto; margin-top: 1rem; }
+    table { width: 100%; border-collapse: collapse; min-width: 420px; }
+    th, td { padding: .7rem 1rem; text-align: right; border-bottom: 1px solid var(--line); }
+    th { background: var(--brand); color: #fff; }
+    body.alt th { color: #1b2430; }
+    tbody tr:nth-child(even) { background: rgba(31, 78, 121, .06); }
+
+    .hidden { display: none; }
+
+    .footer { text-align: center; color: var(--muted); padding: 1.5rem 1rem 2rem; font-size: .95rem; }
+
+    @media (max-width: 600px) {
+      .card { padding: 1.1rem 1.1rem; }
+      .btn { width: 100%; max-width: 280px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <h1>أثر التقنية في التعليم</h1>
+    <p class="subtitle">ورقة بحثية مختصرة · إعداد: أحمد</p>
+
+    <div class="actions">
+      <button id="welcomeBtn" class="btn btn-primary">اضغط للترحيب</button>
+      <button id="themeBtn" class="btn">تغيير لون الخلفية</button>
+      <button id="toggleBtn" class="btn" aria-expanded="true" aria-controls="resultsSection">إخفاء النتائج</button>
+    </div>
+
+    <p id="welcomeMsg" class="welcome" role="status" aria-live="polite"></p>
+  </header>
+
+  <main class="container">
+
+    <section class="card">
+      <h2>المقدمة</h2>
+      <p>تناقش هذه الورقة كيف غيّرت التقنية الحديثة طرق التعلّم والتعليم، وما الفرص والتحديات التي ظهرت مع انتشار المنصات الرقمية والأجهزة الذكية داخل الفصول وخارجها.</p>
+    </section>
+
+    <section class="card">
+      <h2>أهداف البحث</h2>
+      <ul>
+        <li>توضيح أبرز الأدوات التقنية المستخدمة في التعليم.</li>
+        <li>قياس أثرها على فهم الطلاب وتحصيلهم.</li>
+        <li>اقتراح توصيات عملية للمعلمين والمدارس.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="resultsSection">
+      <h2>النتائج</h2>
+      <p>يوضح الجدول التالي مقارنة مبسّطة بين التعليم التقليدي والتعليم المدعوم بالتقنية (بيانات توضيحية).</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>المعيار</th><th>التعليم التقليدي</th><th>التعليم بالتقنية</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>سهولة الوصول للمحتوى</td><td>محدودة</td><td>مرتفعة</td></tr>
+            <tr><td>التفاعل مع الطلاب</td><td>متوسط</td><td>مرتفع</td></tr>
+            <tr><td>تكلفة الإعداد</td><td>منخفضة</td><td>متوسطة</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>الخاتمة</h2>
+      <p>تُظهر النتائج أن التقنية وسيلة داعمة وليست بديلاً عن المعلم، وأن نجاحها يعتمد على حسن التخطيط وتدريب المعلمين.</p>
+    </section>
+
+  </main>
+
+  <footer class="footer">© 2026 · جميع الحقوق محفوظة للباحث</footer>
+
+  <script>
+    // 1) زر الترحيب: يعرض رسالة داخل الصفحة
+    const welcomeBtn = document.getElementById("welcomeBtn");
+    const welcomeMsg = document.getElementById("welcomeMsg");
+
+    welcomeBtn.addEventListener("click", function () {
+      const hour = new Date().getHours();
+      const greeting = hour < 12 ? "صباح الخير" : "مساء الخير";
+      welcomeMsg.textContent = greeting + "! أهلاً بك في صفحتي البحثية، أتمنى لك قراءة ممتعة.";
+    });
+
+    // 2) زر تغيير لون الخلفية (وضع فاتح / داكن)
+    document.getElementById("themeBtn").addEventListener("click", function () {
+      document.body.classList.toggle("alt");
+    });
+
+    // 3) زر إظهار / إخفاء قسم النتائج
+    const toggleBtn = document.getElementById("toggleBtn");
+    const resultsSection = document.getElementById("resultsSection");
+
+    toggleBtn.addEventListener("click", function () {
+      const isHidden = resultsSection.classList.toggle("hidden");
+      toggleBtn.textContent = isHidden ? "إظهار النتائج" : "إخفاء النتائج";
+      toggleBtn.setAttribute("aria-expanded", String(!isHidden));
+    });
+  </script>
+</body>
+</html>
